@@ -71,5 +71,26 @@ if (contactForm) {
     emailInput.addEventListener('input', validateEmail);
     messageInput.addEventListener('input', validateMessage);
 
+contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
 
+         const isNameValid = validateName();
+        const isEmailValid = validateEmail();
+        const isMessageValid = validateMessage();
 
+        if (isNameValid && isEmailValid && isMessageValid) {
+            formStatus.textContent = 'Looks good! Opening your email client...';
+            formStatus.className = 'form-status success';
+
+            const subject = encodeURIComponent(`Portfolio Contact from ${nameInput.value.trim()}`);
+            const body = encodeURIComponent(
+                `Name: ${nameInput.value.trim()}\nEmail: ${emailInput.value.trim()}\n\n${messageInput.value.trim()}`
+            );
+
+            window.location.href = `mailto:afiggers@my.campus.edu?subject=${subject}&body=${body}`;
+        } else {
+            formStatus.textContent = 'Please fix the highlighted fields before sending.';
+            formStatus.className = 'form-status error';
+        }
+    });
+    
