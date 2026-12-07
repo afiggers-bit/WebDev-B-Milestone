@@ -1,0 +1,323 @@
+@import url('https://googleapis.com');
+
+:root {
+    --bg-page: #6a7077;
+    --bg-surface: #0F172A;
+    --bg-card: #F8FAFC;
+    --text-main: #1E293B;
+    --text-heading: #0F172A;
+    --text-inverse: #F8FAFC;
+    --text-nav: #E2E8F0;
+    --accent: #D97706;
+    --accent-hover: #B45309;
+    --accent-light: #FBBF24;
+    --border-subtle: #CBD5E1;
+}
+
+[data-theme="dark"] {
+    --bg-page: #090D16;
+    --bg-surface: #0F172A;
+    --bg-card: #1E293B;
+    --text-main: #E2E8F0;
+    --text-heading: #F8FAFC;
+    --text-inverse: #F8FAFC;
+    --text-nav: #E2E8F0;
+    --accent: #F59E0B;
+    --accent-hover: #D97706;
+    --accent-light: #FCD34D;
+    --border-subtle: #334155;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+main {
+    flex: 1;
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Black Ops One', 'Space Grotesk', sans-serif;
+    color: var(--text-heading);
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+h1 {
+    font-size: 32px;
+}
+
+h2 {
+    font-size: 24px;
+}
+
+h3 {
+    font-size: 20px;
+}
+
+p {
+    margin-bottom: 16px;
+}
+
+header {
+    background-color: var(--bg-surface);
+    color: var(--text-inverse);
+    padding: 24px 16px;
+    border-bottom: 4px solid var(--accent);
+}
+
+header h1 {
+    color: var(--text-inverse);
+}
+
+.logo {
+    font-family: 'Black Ops One', sans-serif;
+    font-size: 24px;
+    color: var(--accent-light);
+    letter-spacing: 1px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+nav a {
+    display: inline-block;
+    color: var(--text-nav);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+nav a:hover,
+nav a.active {
+    background-color: var(--accent);
+    color: #FFFFFF;
+}
+
+.btn-theme {
+    background-color: transparent;
+    color: var(--text-nav);
+    border: 2px solid var(--accent);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 6px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-theme:hover {
+    background-color: var(--accent);
+    color: #FFFFFF;
+}
+
+.container {
+    width: 100%;
+    padding: 32px 16px;
+    margin: 0 auto;
+}
+
+#hero-banner {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 24px;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--accent);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 8px;
+    margin-top: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+    background-color: var(--accent-hover);
+}
+
+.grid-section {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.card .btn {
+    align-self: flex-start;
+}
+
+.about-details,
+.contact-section {
+    margin-top: 32px;
+}
+
+.hobby-list {
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.contact-form {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 600px;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.contact-form label {
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.2s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.contact-form input.invalid,
+.contact-form textarea.invalid {
+    border-color: #ef4444;
+}
+
+.contact-form input.valid,
+.contact-form textarea.valid {
+    border-color: #22c55e;
+}
+
+.error-msg {
+    color: #ef4444;
+    font-size: 14px;
+    font-weight: 500;
+    min-height: 18px;
+}
+
+.form-status {
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.form-status.success {
+    color: #22c55e;
+}
+
+.form-status.error {
+    color: #ef4444;
+}
+
+.contact-form .btn {
+    border: none;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    align-self: flex-start;
+    margin-top: 16px;
+}
+
+footer {
+    background-color: var(--bg-surface);
+    color: #CBD5E1;
+    padding: 24px 16px;
+    margin-top: 48px;
+    text-align: center;
+}
+
+footer p {
+    margin-bottom: 8px;
+}
+
+footer a {
+    color: var(--accent-light);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+@media (min-width: 320px) {
+    .container {
+        max-width: 320px;
+    }
+}
+
+@media (min-width: 768px) {
+    .container {
+        max-width: 768px;
+    }
+
+    nav ul {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1200px;
+    }
+
+    .grid-section {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

@@ -28,7 +28,7 @@ if (contactForm) {
     const emailInput = document.getElementById('email');
     const messageInput = document.getElementById('message');
     const formStatus = document.getElementById('form-status');
-    const setFieldState = (input, errorId, message) => {
+    const setFieldState = (input, errorId, message) => }
 
         const setFieldState = (input, errorId, message) => {
             const errorEl = document.getElementById(errorId);
@@ -46,8 +46,30 @@ if (contactForm) {
         };
         const validateName = () => {
             const val = nameInput.value.trim();
-            if (val.length < 2) {
-                return setFieldState(nameInput, 'name-error', 'Please enter at least 2 characters.');
+            if (val.length < 4) {
+                return setFieldState(nameInput, 'name-error', 'Please enter at least 4 characters.');
             }
             return setFieldState(nameInput, 'name-error', '');
+
+        }; const validateEmail = () => {
+            const val = emailInput.value.trim();
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(val)) {
+                return setFieldState(emailInput, 'email-error', 'Please enter a valid email address.');
+            }
+            return setFieldState(emailInput, 'email-error', '');
         };
+
+        const validateMessage = () => {
+            const val = messageInput.value.trim();
+            if (val.length < 10) {
+                return setFieldState(messageInput, 'message-error', 'Message must be at least 10 characters long.');
+            }
+            return setFieldState(messageInput, 'message-error', '');
+        };
+        nameInput.addEventListener('input', validateName);
+    emailInput.addEventListener('input', validateEmail);
+    messageInput.addEventListener('input', validateMessage);
+
+
+
